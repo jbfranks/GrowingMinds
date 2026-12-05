@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Growing Minds — Growing Knowledge Through Agriculture
 
-## Getting Started
+*Big Ideas Start with Little Seeds!*
 
-First, run the development server:
+An elementary classroom agriculture & science resource library built for Kindergarten through Fourth Grade teachers by **Alexis Kilpatrick** (Columbia Central Collegiate Academy senior capstone project).
+
+## Project Structure
+
+- `src/app/` — Next.js App Router pages (statically exported into `out/`):
+  - `/` (`src/app/page.tsx`) — Home page with Welcome Banner, Explore by Grade Level, About Growing Minds, and Closing Message.
+  - `/about` (`src/app/about/page.tsx`) — Founder's story, Why Agriculture Education Matters, and Return to Resources CTA.
+  - `/resources` (`src/app/resources/page.tsx`) — Resource Library with keyword/topic search, 5 grade-level resource portals, and 7 trusted agriculture teacher organizations.
+  - `/resources/[grade]` (`src/app/resources/[grade]/page.tsx`) — 5 grade-level resource pages (`kindergarten` through `fourth-grade`) with Complete Lesson Bundles, More Activities, Books, Videos, and Downloadable Printables.
+  - `/resources/[grade]/[lesson]` (`src/app/resources/[grade]/[lesson]/page.tsx`) — 31 individual lesson pages following a consistent 8-section layout (Overview, Tennessee Science Standards, Materials Needed, Lesson Instructions, Hands-On Activity, Matching Student Worksheet PDF, Assessment/Exit Ticket PDF, and Additional Resources).
+- `src/data/` — Structured TypeScript curriculum content (`siteContent.ts`, `grades.ts`, and `lessons/`).
+- `public/images/` — Cohesive farmhouse watercolor illustrations.
+- `public/worksheets/` — 62 printable US Letter PDFs (31 tailored Student Worksheets + 31 Exit Tickets).
+- `scripts/generate_worksheets.py` — ReportLab generator that produces all 62 PDFs from the lesson curriculum data.
+
+## Replacing the About Page Portrait
+
+To swap the illustrated founder portrait on the **About** page for a personal photograph of Alexis Kilpatrick, replace `public/images/about-portrait.png` with your chosen portrait image file (keeping the same filename `about-portrait.png`, or updating the `src` path in `src/app/about/page.tsx`).
+
+## Development & Build
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # Start local dev server at http://localhost:3000
+npm run build    # Static export (all 39 routes) to out/
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

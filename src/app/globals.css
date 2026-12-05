@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Growing Minds Farmhouse Palette */
+  --sage: #6F876B;
+  --sage-dark: #5A7056;
+  --sage-soft: #E3EBDD;
+  --sage-wash: #EDF2E8;
+
+  --cream: #FAF6EE;
+  --paper: #FFFDF9;
+  --parchment: #F3ECE0;
+
+  --dusty-blue: #6F8FA3;
+  --dusty-blue-dark: #57768A;
+  --dusty-blue-soft: #E6EFF4;
+
+  --gold: #E2BC66;
+  --gold-soft: #F7EBC9;
+
+  --tan-border: #D4C0A1;
+  --kraft: #B89B74;
+  --wood: #8B6F4E;
+
+  --forest: #2B3D2C;
+  --forest-muted: #475C48;
+  --barn-red: #B25B47;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sage: var(--sage);
+  --color-sage-dark: var(--sage-dark);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-wash: var(--sage-wash);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-parchment: var(--parchment);
+  --color-dusty-blue: var(--dusty-blue);
+  --color-dusty-blue-dark: var(--dusty-blue-dark);
+  --color-dusty-blue-soft: var(--dusty-blue-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-tan-border: var(--tan-border);
+  --color-kraft: var(--kraft);
+  --color-wood: var(--wood);
+  --color-forest: var(--forest);
+  --color-forest-muted: var(--forest-muted);
+  --color-barn-red: var(--barn-red);
+
+  --font-serif: var(--font-lora), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-nunito), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: var(--font-patrick), "Comic Sans MS", cursive, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--forest);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--forest);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .font-serif-heading {
+  font-family: var(--font-serif);
+  color: var(--forest);
+  letter-spacing: -0.015em;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Branded Browser Surfaces */
+::selection {
+  background-color: var(--sage-soft);
+  color: var(--forest);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--parchment);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tan-border);
+  border-radius: 999px;
+  border: 2px solid var(--parchment);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kraft);
+}
+
+/* Interactive Farmhouse Cards */
+.farm-card {
+  background-color: var(--paper);
+  border: 1.5px solid var(--tan-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(43, 61, 44, 0.05);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.farm-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--sage);
+  box-shadow: 0 10px 24px rgba(43, 61, 44, 0.1);
+}
+
+/* Watercolor blend onto cream/paper surfaces */
+.watercolor-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Vintage kraft ribbon banner */
+.kraft-ribbon {
+  background: linear-gradient(180deg, #EEDBA7 0%, #E5CA84 100%);
+  border: 1.5px solid #C5A664;
+  box-shadow: 0 3px 10px rgba(139, 111, 78, 0.14);
+}
+
+/* Subtle stitched schoolhouse inset border */
+.stitched-panel {
+  background-color: var(--paper);
+  border: 1.5px solid var(--tan-border);
+  box-shadow: 0 4px 16px rgba(43, 61, 44, 0.05);
+}
+
+/* Print Styles for Classroom Lesson Plans */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+  }
+
+  .farm-card,
+  .stitched-panel {
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555555;
+  }
 }
